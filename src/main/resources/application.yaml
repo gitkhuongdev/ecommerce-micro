@@ -16,13 +16,18 @@ management:
   endpoints:
     web:
       exposure:
-        include: '*'
+        include: beans, health
   endpoint:
     health:
       show-details: always
+    shutdown:
+      enabled: true
   info:
     env:
       enabled: true
+server:
+  shutdown: graceful
+
 # enpoint /info
 info:
   app:
